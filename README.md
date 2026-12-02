@@ -67,7 +67,7 @@ The main goal of SkillSync is to provide a centralized platform where students c
 ## Developer
 Kiruthika Selvanathan
 
-BE-Electronics and Communication Engineer
+BE.Electronics and Communication Engineer
 
 https://eduskillsync.onrender.com
 

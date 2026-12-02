@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Students | SkillSync</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .admin-students-page {
+            min-height: 100vh;
+            padding: 35px 7%;
+            background: #071426;
+            color: white;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .admin-students-page h1 {
+            font-size: 32px;
+            margin: 35px 0 10px;
+        }
+
+        .admin-students-page .subtitle {
+            color: #aabbd0;
+            margin-bottom: 30px;
+        }
+
+        .student-table-container {
+            width: 100%;
+            overflow-x: auto;
+            background: #10243d;
+            border: 1px solid #284867;
+            border-radius: 14px;
+            padding: 20px;
+        }
+
+        .student-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        .student-table th {
+            background: #193b60;
+            color: #55b8ff;
+            padding: 16px;
+            text-align: left;
+        }
+
+        .student-table td {
+            padding: 16px;
+            border-bottom: 1px solid #29415f;
+            color: #dce8f8;
+        }
+
+        .student-table tr:hover {
+            background: #183452;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 30px;
+            color: #aabbd0;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="admin-students-page">
+
+    <nav class="navbar">
+        <h2>Skill<span>Sync</span> Admin</h2>
+
+        <div>
+            <a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </nav>
+
+    <h1>Registered Students</h1>
+    <input
+    type="text"
+    id="studentSearch"
+    placeholder="Search by name, email or department..."
+    style="width:100%; padding:15px; margin:20px 0;
+    background:#10243d; color:white;
+    border:1px solid #36516f; border-radius:8px;
+    font-size:15px;"
+>
+    <p class="subtitle">View all students registered in SkillSync.</p>
+
+    <div class="student-table-container">
+
+        {% if students %}
+
+        <table class="student-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Action</th>
+                    <th>Email</th>
+                    <th>College</th>
+                    <th>Department</th>
+                    <th>Year</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for student in students %}
+                <tr>
+                    <td>{{ student.id }}</td>
+                    <td>{{ student.name }}</td>
+                    <td>{{ student.email }}</td>
+                    <td>{{ student.college }}</td>
+                    <td>{{ student.department }}</td>
+                    <td>{{ student.year }}</td>
+                    <td>
+    <a href="{{ url_for('admin_student_details', student_id=student.id) }}"
+       class="primary-btn">
+        View Details
+    </a>
+</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <p id="noStudentsFound"
+   style="display:none; text-align:center; color:#aabbd0; padding:20px;">
+    No matching students found.
+</p>
+
+        {% else %}
+
+        <div class="empty-message">
+            <h3>No students registered yet.</h3>
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+<script>
+const searchInput = document.getElementById("studentSearch");
+const noStudentsFound = document.getElementById("noStudentsFound");
+
+if (searchInput && noStudentsFound) {
+    searchInput.addEventListener("input", function () {
+        const searchValue = this.value.toLowerCase();
+        const studentRows = document.querySelectorAll(".student-table tbody tr");
+        let visibleCount = 0;
+
+        studentRows.forEach(function (row) {
+            const studentDetails = row.textContent.toLowerCase();
+
+            if (studentDetails.includes(searchValue)) {
+                row.style.display = "";
+                visibleCount++;
+            } else {
+                row.style.display = "none";
+            }
+        });
+
+        noStudentsFound.style.display =
+            visibleCount === 0 ? "block" : "none";
+    });
+}
+</script>
+</body>
+</html>

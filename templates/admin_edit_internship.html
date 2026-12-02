@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Internship | SkillSync</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .edit-container {
+            max-width: 650px;
+            margin: 50px auto;
+            padding: 35px;
+            background: #10243d;
+            border: 1px solid #284867;
+            border-radius: 18px;
+            color: white;
+        }
+
+        h1 {
+            color: #39aaff;
+            margin-bottom: 25px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 14px;
+            background: #071426;
+            color: white;
+            border: 1px solid #36516f;
+            border-radius: 8px;
+            font-size: 15px;
+            box-sizing: border-box;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        button {
+            padding: 14px;
+            background: #1687e8;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #39aaff;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="edit-container">
+
+    <h1>Edit Internship</h1>
+
+    <form method="POST">
+
+        <input type="text"
+               name="title"
+               value="{{ internship.title }}"
+               placeholder="Internship Title"
+               required>
+
+        <input type="text"
+               name="company"
+               value="{{ internship.company }}"
+               placeholder="Company Name"
+               required>
+
+        <textarea name="description"
+                  required>{{ internship.description }}</textarea>
+
+        <select name="department" required>
+            <option value="CSE" {% if internship.department == "CSE" %}selected{% endif %}>CSE</option>
+            <option value="ECE" {% if internship.department == "ECE" %}selected{% endif %}>ECE</option>
+            <option value="IT" {% if internship.department == "IT" %}selected{% endif %}>IT</option>
+            <option value="EEE" {% if internship.department == "EEE" %}selected{% endif %}>EEE</option>
+            <option value="MECH" {% if internship.department == "MECH" %}selected{% endif %}>MECH</option>
+            <option value="CIVIL" {% if internship.department == "CIVIL" %}selected{% endif %}>CIVIL</option>
+            <option value="AIDS" {% if internship.department == "AIDS" %}selected{% endif %}>AIDS</option>
+            <option value="AIML" {% if internship.department == "AIML" %}selected{% endif %}>AIML</option>
+            <option value="CYBER" {% if internship.department == "CYBER" %}selected{% endif %}>CYBER</option>
+            <option value="CSBS" {% if internship.department == "CSBS" %}selected{% endif %}>CSBS</option>
+            <option value="BME" {% if internship.department == "BME" %}selected{% endif %}>BME</option>
+            <option value="BT" {% if internship.department == "BT" %}selected{% endif %}>BT</option>
+            <option value="CHEM" {% if internship.department == "CHEM" %}selected{% endif %}>CHEM</option>
+            <option value="AERO" {% if internship.department == "AERO" %}selected{% endif %}>AERO</option>
+            <option value="AUTO" {% if internship.department == "AUTO" %}selected{% endif %}>AUTO</option>
+            <option value="AGRI" {% if internship.department == "AGRI" %}selected{% endif %}>AGRI</option>
+        </select>
+
+        <label>Application Deadline</label>
+
+        <input type="date"
+               name="deadline"
+               value="{{ internship.deadline or '' }}">
+
+        <input type="url"
+               name="apply_link"
+               value="{{ internship.apply_link or '' }}"
+               placeholder="Application Link">
+
+        <button type="submit">Update Internship</button>
+
+    </form>
+
+    <a href="{{ url_for('admin_add_internship') }}"
+       class="back-link">← Back to Internship Management</a>
+
+</div>
+
+</body>
+</html>

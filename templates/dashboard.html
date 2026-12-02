@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | SkillSync</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <nav class="navbar">
+        <a href="{{ url_for('home') }}">Home</a>
+        <h2>Skill<span>Sync</span></h2>
+       <a href="{{ url_for('notifications') }}"
+   class="notification-icon"
+   title="Notifications">
+    Notification
+    {% if unread_count > 0 %}
+        <span class="notification-badge">{{ unread_count }}</span>
+    {% endif %}
+</a>
+        <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+    </nav>
+
+    <section class="dashboard-welcome">
+        <h1>Welcome, {{ student_name }}! 👋</h1>
+        <p>Your learning journey starts here.</p>
+    </section>
+
+    <!-- Learning Statistics -->
+    <div class="dashboard-card">
+
+        <h2>📊 My Learning Statistics</h2>
+
+        <div class="skill-item">
+            <div>
+                <h3>Total Skills Added</h3>
+                <p class="stats-number">{{ skills_count }}</p>
+            </div>
+        </div>
+
+        
+      <!-- Skill Level Analytics -->
+<div class="skill-item">
+    <div>
+        <h3>📈 Skill Level Analytics</h3>
+        <p>🟢 Beginner: {{ beginner_count }}</p>
+        <p>🔵 Intermediate: {{ intermediate_count }}</p>
+        <p>🟣 Advanced: {{ advanced_count }}</p>
+    </div>
+</div>
+
+        <!-- Roadmap Progress -->
+        <div class="skill-item">
+            <div>
+                <h3>Learning Roadmap Progress</h3>
+                <p class="stats-number">{{ roadmap_percentage }}%</p>
+
+                <div class="progress-container">
+                    <div class="progress-bar"
+                         style="width: {{ roadmap_percentage }}%;">
+                    </div>
+                </div>
+
+                <p>Keep learning and achieve your goals!</p>
+            </div>
+        </div>
+
+        <!-- Profile Completion -->
+        <div class="skill-item">
+            <div>
+                <h3>👤 Profile Completion</h3>
+                <p class="stats-number">{{ profile_percentage }}%</p>
+
+                <div class="progress-container">
+                    <div class="progress-bar"
+                         style="width: {{ profile_percentage }}%;">
+                    </div>
+                </div>
+
+                <p>Complete your profile to improve your SkillSync experience!</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Dashboard Features -->
+    <section class="dashboard-grid">
+
+        <a href="{{ url_for('profile') }}" class="dashboard-card profile-link">
+            <h3>👤 My Profile</h3>
+            <p>View your student information.</p>
+        </a>
+
+        <a href="{{ url_for('skills') }}" class="dashboard-card profile-link">
+            <h3>💻 My Skills</h3>
+            <p>Build and manage your technical skills.</p>
+        </a>
+
+        <a href="{{ url_for('roadmap') }}" class="dashboard-card profile-link">
+            <h3>📚 Learning Roadmap</h3>
+            <p>Explore your personalized learning path.</p>
+        </a>
+
+        <a href="{{ url_for('opportunities') }}" class="dashboard-card profile-link">
+            <h3>🎯 Opportunities</h3>
+            <p>Discover internships and career opportunities.</p>
+        </a>
+
+    </section>
+
+</div>
+
+</body>
+</html>

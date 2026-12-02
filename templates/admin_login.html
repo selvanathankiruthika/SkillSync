@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | SkillSync</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="login-container">
+    <div class="login-card">
+        <h1>Skill<span>Sync</span></h1>
+        <h2>Admin Login</h2>
+        <p>Welcome back, Administrator!</p>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <p>{{ message }}</p>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('admin_login') }}">
+            <input type="text"
+                   name="username"
+                   placeholder="Admin Username"
+                   required>
+
+            <input type="password"
+                   name="password"
+                   placeholder="Admin Password"
+                   required>
+
+            <button type="submit" class="primary-btn">
+                Login as Admin
+            </button>
+        </form>
+    </div>
+    
+</div>
+
+</body>
+</html>

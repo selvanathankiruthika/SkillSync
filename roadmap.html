@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Roadmap | SkillSync</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <nav class="navbar">
+        <h2>Skill<span>Sync</span></h2>
+        <a href="{{ url_for('home') }}">Home</a>
+    </nav>
+
+    <section class="dashboard-welcome">
+        <h1>📚 Learning Roadmap</h1>
+        <p>Plan your learning journey and build new skills.</p>
+    </section>
+
+    <div class="dashboard-card">
+
+        <h2>💻 Python Development Roadmap</h2>
+        
+        <p>Follow these steps to improve your programming skills.</p>     
+
+
+        {% set completed_topics = progress | selectattr('completed', 'equalto', 1) | list %}
+
+        <p>Progress: {{ completed_topics | length }}/6 completed!</p>
+
+        {% set percentage = (completed_topics | length / 6 * 100) | round | int %}
+
+<div class="progress-container">
+<div class="progress-bar" style="width: {{ percentage }}%;"></div>
+</div>
+
+<p>{{ percentage }}% Completed</p>
+
+        {% set topics = [
+            ("Python Basics", "Beginner"),
+            ("Variables and Data Types", "Beginner"),
+            ("Conditional Statements", "Beginner"),
+            ("Loops and Functions", "Intermediate"),
+            ("Object Oriented Programming", "Intermediate"),
+            ("Python Mini Project", "Advanced")
+        ] %}
+
+        {% for topic, level in topics %}
+            {% set is_completed = namespace(value=false) %}
+
+            {% for item in progress %}
+                {% if item['topic_name'] == topic and item['completed'] == 1 %}
+                    {% set is_completed.value = true %}
+                {% endif %}
+            {% endfor %}
+
+            <div class="skill-item">
+                <form method="POST" action="{{ url_for('roadmap') }}">
+                    <input type="hidden" name="topic_name" value="{{ topic }}">
+
+                    <label>
+                        <input
+                            type="checkbox"
+                            name="completed"
+                            onchange="this.form.submit()"
+                            {% if is_completed.value %}checked{% endif %}
+                        >
+                        {{ loop.index }}. {{ topic }}
+                    </label>
+
+                    <span>{{ level }}</span>
+                </form>
+            </div>
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

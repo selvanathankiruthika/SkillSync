@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notification Management | SkillSync</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <nav class="navbar">
+        <h2>SkillSync</h2>
+        <a href="{{ url_for('admin_dashboard') }}">Back to Dashboard</a>
+    </nav>
+
+    <div class="dashboard-content">
+
+        <h1>Notification Management</h1>
+        <p>Send and manage student notifications.</p>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <p>{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST" class="notification-form">
+
+            <label>Notification Title</label>
+            <input type="text" name="title" required>
+
+            <label>Notification Message</label>
+            <textarea name="message" rows="4" required></textarea>
+
+            <label>Select Department</label>
+            <select name="department" required>
+                <option value="">Choose Department</option>
+                <option value="ALL">All Departments</option>
+                <option value="CSE">CSE</option>
+                <option value="ECE">ECE</option>
+                <option value="IT">IT</option>
+                <option value="EEE">EEE</option>
+                <option value="MECH">MECH</option>
+                <option value="CIVIL">CIVIL</option>
+                <option value="AIDS">AIDS</option>
+                <option value="AIML">AIML</option>
+                <option value="CYBER">CYBER</option>
+                <option value="CSBS">CSBS</option>
+                <option value="BME">BME</option>
+                <option value="BT">BT</option>
+                <option value="CHEM">CHEM</option>
+                <option value="AERO">AERO</option>
+                <option value="AUTO">AUTO</option>
+                <option value="AGRI">AGRI</option>
+            </select>
+
+            <button type="submit" class="primary-btn">
+                Send Notification
+            </button>
+
+        </form>
+
+        <hr>
+
+        <h2>Sent Notifications</h2>
+
+        {% for notification in notifications %}
+
+        <div class="stat-card" style="margin-bottom:20px;">
+
+            <h3>{{ notification['title'] }}</h3>
+
+            <p>{{ notification['message'] }}</p>
+
+            <p>
+                <strong>Recipients:</strong>
+                {{ notification['recipient_count'] }} students
+            </p>
+
+            <p>
+                <strong>Sent:</strong>
+                {{ notification['created_at'] }}
+            </p>
+
+            <a href="{{ url_for('admin_edit_notification', notification_id=notification['id']) }}"
+               class="primary-btn">
+                Edit
+            </a>
+
+            <form method="POST"
+                  action="{{ url_for('admin_delete_notification', notification_id=notification['id']) }}"
+                  style="display:inline;"
+                  onsubmit="return confirm('Delete this notification for all recipients?');">
+
+                <button type="submit" class="primary-btn">
+                    Delete
+                </button>
+
+            </form>
+
+        </div>
+
+        {% else %}
+
+            <p>No notifications sent yet.</p>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

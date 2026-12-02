@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration | SkillSync</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="register-container">
+    <div class="register-card">
+
+        <h1>Join <span>SkillSync</span></h1>
+        <p>Create your student account and start your journey.</p>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <div class="flash-message">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <form id="registerForm" method="POST" action="{{ url_for('register') }}">
+
+            <label>Full Name</label>
+            <input type="text" name="name" placeholder="Enter your full name" required>
+
+            <label>Email Address</label>
+            <input type="email" name="email" placeholder="Enter your email" required>
+
+            <label>College Name</label>
+            <input type="text" name="college" placeholder="Enter your college name" required>
+
+            <label>Department</label>
+            <select name="department" required>
+                <option value="">Select Department</option>
+    <option>Computer Science Engineering (CSE)</option>
+    <option>Information Technology (IT)</option>
+    <option>Electronics and Communication Engineering (ECE)</option>
+    <option>Electrical and Electronics Engineering (EEE)</option>
+    <option>Mechanical Engineering</option>
+    <option>Civil Engineering</option>
+    <option>Artificial Intelligence and Data Science (AI&DS)</option>
+    <option>Artificial Intelligence and Machine Learning (AI&ML)</option>
+    <option>Computer Science and Business Systems (CSBS)</option>
+    <option>Cyber Security</option>
+    <option>Biomedical Engineering</option>
+    <option>Biotechnology</option>
+    <option>Automobile Engineering</option>
+    <option>Agricultural Engineering</option>
+    <option>Food Technology</option>
+    <option>Mechatronics Engineering</option>
+                <option>Other</option>
+            </select>
+
+            <label>Year of Study</label>
+            <select name="year" required>
+                <option value="">Select Year</option>
+                <option>1st Year</option>
+                <option>2nd Year</option>
+                <option>3rd Year</option>
+                <option>4th Year</option>
+            </select>
+
+            <label>Create Password</label>
+            <input type="password" name="password" placeholder="Create a password" required>
+
+            <button type="submit" class="primary-btn">Create Account →</button>
+
+        </form>
+
+        <p class="login-text">
+            Already have an account? <a href="{{ url_for('login') }}">Login</a>
+        </p>
+
+    </div>
+</div>
+
+</body>
+</html>

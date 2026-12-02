@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillSync | Build Your Future</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">Skill<span>Sync.</span></div>
+
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#about">About</a></li>
+        </ul>
+
+        <a href="#get-started" class="nav-btn">Get Started</a>
+        <a href="{{ url_for('admin_login') }}">Admin</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <span class="tagline">✦ YOUR FUTURE STARTS HERE</span>
+
+            <h1>Discover Your Skills.<br>
+                <span>Build Your Future.</span>
+            </h1>
+
+            <p>
+                Your personal AI-powered career companion.
+                Discover your strengths, improve your skills
+                and find opportunities that match your goals.
+            </p>
+
+            <div class="hero-buttons">
+              <a href="{{ url_for('register') }}" class="primary-btn">Explore Your Journey →</a>
+                <a href="#features" class="secondary-btn">Learn More</a>
+            </div>
+
+            <div class="hero-stats">
+                <div>
+                    <h3>AI Powered</h3>
+                    <p>Smart Guidance</p>
+                </div>
+                <div>
+                    <h3>Personalized</h3>
+                    <p>Learning Paths</p>
+                </div>
+                <div>
+                    <h3>Career Ready</h3>
+                    <p>Future Focused</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="dashboard-card">
+                <div class="card-top">
+                    <span>📊Your Growth Dashboard</span>
+                </div>
+
+                <h2>Welcome, Student! 👋</h2>
+                <p>Keep moving towards your goals.</p>
+
+                <div class="progress-box">
+                    <div class="progress-info">
+                        <span>Skill Development</span>
+                        <strong>75%</strong>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill"></div>
+                    </div>
+                </div>
+
+                <div class="mini-cards">
+                    <div>
+                        <span>🎯</span>
+                        <h3>Skills</h3>
+                        <p>Discover</p>
+                    </div>
+                    <div>
+                        <span>🚀</span>
+                        <h3>Career</h3>
+                        <p>Explore</p>
+                    </div>
+                </div>
+
+                <div class="goal-box">
+                    ✨ Every small step brings you closer to success!
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="section-heading">
+            <span>WHAT WE OFFER</span>
+            <h2>Everything You Need to Grow</h2>
+            <p>One platform to discover, develop and showcase your skills.</p>
+        </div>
+
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🧠</div>
+                <h3>Skill Assessment</h3>
+                <p>Evaluate your current knowledge and discover your strengths.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>Skill Gap Analysis</h3>
+                <p>Identify the skills you need to reach your career goals.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🗺️</div>
+                <h3>Learning Roadmap</h3>
+                <p>Get a personalized learning path to improve your abilities.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">💼</div>
+                <h3>Opportunity Matching</h3>
+                <p>Discover internships and opportunities based on your skills.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📈</div>
+                <h3>Progress Tracking</h3>
+                <p>Monitor your learning journey and celebrate your progress.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🤖</div>
+                <h3>AI Career Assistant</h3>
+                <p>Get intelligent guidance to make better career decisions.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <h2>Your Skills. Your Journey. Your Future.</h2>
+        <p>
+            SkillSync helps students understand where they are,
+            identify where they want to go and build a clear path
+            to achieve their career goals.
+        </p>
+    </section>
+
+    <!-- Get Started Section -->
+    <section class="get-started" id="get-started">
+        <h2>Ready to Unlock Your Potential?</h2>
+        <p>Start building the skills that shape your future.</p>
+        <button class="primary-btn" onclick="startJourney()">
+            Get Started →
+        </button>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="logo">Skill<span>Sync.</span></div>
+        <p>Empowering Students. Enabling Futures.</p>
+        <p>© 2026 SkillSync. All rights reserved.</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

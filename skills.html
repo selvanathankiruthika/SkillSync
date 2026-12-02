@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Skills | SkillSync</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <nav class="navbar">
+        <h2>Skill<span>Sync</span></h2>
+        <a href="{{ url_for('home') }}">Home</a>
+    </nav>
+
+    <section class="dashboard-welcome">
+        <h1>💻 My Skills</h1>
+        <p>Add and manage your technical skills.</p>
+    </section>
+
+    <div class="dashboard-card">
+
+        <h3>Add New Skill</h3>
+
+        <form method="POST" action="{{ url_for('skills') }}">
+
+            <label>Skill Name</label>
+            <input type="text" name="skill_name"
+                   placeholder="Example: Python" required>
+
+            <label>Proficiency Level</label>
+            <select name="proficiency" required>
+                <option value="">Select Level</option>
+                <option>Beginner</option>
+                <option>Intermediate</option>
+                <option>Advanced</option>
+            </select>
+
+            <button type="submit" class="primary-btn">
+                Add Skill +
+            </button>
+
+        </form>
+
+    </div>
+
+    <div class="dashboard-card" style="margin-top: 25px;">
+
+        <h3>My Technical Skills</h3>
+
+        {% if skills %}
+
+            {% for skill in skills %}
+
+                <div class="skill-item">
+                    <p>
+                        {{ skill['skill_name'] }}
+                        - {{ skill['proficiency'] }}
+                    </p>
+
+                    <form method="POST"
+                          action="{{ url_for('delete_skill', skill_id=skill['id']) }}">
+
+                        <button type="submit" class="delete-btn">
+                            Delete
+                        </button>
+
+                    </form>
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>No skills added yet. Start adding your skills!</p>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opportunities | SkillSync</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <nav class="navbar">
+        <h2>Skill<span>Sync</span></h2>
+        <a href="{{ url_for('home') }}">Home</a>
+    </nav>
+
+    <section class="dashboard-welcome">
+        <h1>🎯 Career Opportunities</h1>
+        <p>Explore internships and opportunities to grow your career.</p>
+    </section>
+
+    <div class="dashboard-card">
+        <h2>💼 Internship Opportunities</h2>
+
+        <div class="opportunity-search">
+            <input type="text"
+                   id="searchInput"
+                   placeholder="🔍 Search internships..."
+                   onkeyup="filterOpportunities()">
+
+            <select id="departmentFilter" onchange="filterOpportunities()">
+                <option value="all">All Departments</option>
+                <option value="ECE">ECE</option>
+                <option value="CSE">CSE</option>
+                <option value="IT">IT</option>
+                <option value="EEE">EEE</option>
+                <option value="MECH">MECH</option>
+                <option value="CIVIL">CIVIL</option>
+                <option value="AIDS">AIDS</option>
+                <option value="AIML">AIML</option>
+                <option value="CYBER">CYBER</option>
+                <option value="CSBS">CSBS</option>
+                <option value="BME">BME</option>
+                <option value="BT">BT</option>
+                <option value="CHEM">CHEM</option>
+                <option value="AERO">AERO</option>
+                <option value="AUTO">AUTO</option>
+                <option value="AGRI">AGRI</option>
+            </select>
+        </div>
+
+        <!-- EXISTING INTERNSHIP 1 -->
+        <div class="skill-item opportunity-card"
+             data-departments="CSE,IT,AIDS,AIML">
+            <div>
+                <h3>Python Developer Intern</h3>
+                <p class="department-name">CSE, IT, AIDS, AIML</p>
+                <p>Learn Python programming and development.</p>
+                <span>Beginner Friendly</span>
+                <a href="https://internship.aicte-india.org/internships"
+                   target="_blank" class="primary-btn">Apply Now →</a>
+            </div>
+        </div>
+
+        <!-- EXISTING INTERNSHIP 2 -->
+        <div class="skill-item opportunity-card"
+             data-departments="CSE,IT,CSBS">
+            <div>
+                <h3>Web Development Intern</h3>
+                <p class="department-name">CSE, IT, CSBS</p>
+                <p>Learn HTML, CSS and JavaScript.</p>
+                <span>Beginner Friendly</span>
+                <a href="https://internship.aicte-india.org/internships"
+                   target="_blank" class="primary-btn">Apply Now →</a>
+            </div>
+        </div>
+
+        <!-- EXISTING INTERNSHIP 3 -->
+        <div class="skill-item opportunity-card"
+             data-departments="CSE,IT,AIDS,AIML">
+            <div>
+                <h3>Data Analytics Intern</h3>
+                <p class="department-name">CSE, IT, AIDS, AIML</p>
+                <p>Explore data analysis and visualization.</p>
+                <span>Skill Development</span>
+                <a href="https://internship.aicte-india.org/internships"
+                   target="_blank" class="primary-btn">Apply Now →</a>
+            </div>
+        </div>
+
+        <!-- ADMIN ADDED INTERNSHIPS -->
+        {% for internship in internships %}
+        <div class="skill-item opportunity-card"
+             data-departments="{{ internship.department }}">
+
+            <div>
+                <h3>{{ internship.title }}</h3>
+
+                <p><strong>Company:</strong> {{ internship.company }}</p>
+
+                <p class="department-name">
+                    Eligible Department: {{ internship.department }}
+                </p>
+
+                <p>{{ internship.description }}</p>
+
+                {% if internship.deadline %}
+                <p><strong>Deadline:</strong> {{ internship.deadline }}</p>
+                {% endif %}
+
+                {% if internship.apply_link %}
+                <a href="{{ internship.apply_link }}"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="primary-btn">Apply Now →</a>
+                {% else %}
+                <span>Application link not available</span>
+                {% endif %}
+            </div>
+
+        </div>
+        {% endfor %}
+
+        <p id="noResults"
+           style="display:none; text-align:center; padding:20px;">
+            No matching internships found! Try another search.
+        </p>
+
+    </div>
+
+    <div class="dashboard-card" style="margin-top:25px;">
+        <h2>🚀 Career Development</h2>
+
+        <div class="skill-item">
+            <div>
+                <h3>Technical Skill Building</h3>
+                <p>Improve your programming and technical knowledge.</p>
+            </div>
+        </div>
+
+        <div class="skill-item">
+            <div>
+                <h3>Resume Preparation</h3>
+                <p>Build a professional resume for your career.</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+function filterOpportunities() {
+
+    const searchText =
+        document.getElementById("searchInput").value.toLowerCase();
+
+    const selectedDepartment =
+        document.getElementById("departmentFilter").value;
+
+    const cards = document.querySelectorAll(".opportunity-card");
+
+    let visibleCount = 0;
+
+    cards.forEach(card => {
+
+        const cardText = card.innerText.toLowerCase();
+
+        const departments = card.dataset.departments.split(",");
+
+        const matchesSearch = cardText.includes(searchText);
+
+        const matchesDepartment =
+            selectedDepartment === "all" ||
+            departments.includes(selectedDepartment);
+
+        if (matchesSearch && matchesDepartment) {
+            card.style.display = "block";
+            visibleCount++;
+        } else {
+            card.style.display = "none";
+        }
+    });
+
+    document.getElementById("noResults").style.display =
+        visibleCount === 0 ? "block" : "none";
+}
+</script>
+
+</body>
+</html>

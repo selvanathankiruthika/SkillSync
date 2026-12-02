@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | SkillSync</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <nav class="navbar">
+        <h2>Skill<span>Sync</span> Admin</h2>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </nav>
+
+    <div class="dashboard-content">
+        <h1>Admin Dashboard</h1>
+        <p>Welcome, Administrator!</p>
+
+        <div class="stats-container">
+
+            <div class="stat-card">
+                <h3>Total Students</h3>
+                <h1>{{ total_students }}</h1>
+            </div>
+
+            <div class="stat-card">
+                <h3>Total Skills</h3>
+                <h1>{{ total_skills }}</h1>
+            </div>
+
+        </div>
+    </div>
+<div class="stat-card">
+    <h3>Student Management</h3>
+    <p>View all registered student details.</p>
+
+    <a href="{{ url_for('admin_students') }}"
+       class="primary-btn"
+       style="margin-top:20px;">
+        View All Students
+    </a>
+</div>
+
+<div class="stat-card">
+    <h3>Internship Management</h3>
+    <p>Add new internship opportunities for students.</p>
+
+    <a href="{{ url_for('admin_add_internship') }}"
+       class="primary-btn"
+       style="margin-top:20px;">
+        Add Internship
+    </a>
+</div>
+
+
+<div class="stat-card">
+    <h3>Notification Management</h3>
+
+    <p>Send announcements and notifications to students by department.</p>
+
+    <a href="{{ url_for('admin_notifications') }}"
+       class="primary-btn"
+       style="margin-top:20px;">
+        Manage Notifications
+    </a>
+</div>
+
+
+</div>
+
+</body>
+</html>

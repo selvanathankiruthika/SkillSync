@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications | SkillSync</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <nav class="navbar">
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <h2>Skill<span>Sync</span></h2>
+        <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+    </nav>
+
+    <section class="dashboard-welcome">
+        <h1>🔔 Notifications</h1>
+        <p>Stay updated with your learning journey.</p>
+    </section>
+
+    <div class="dashboard-card">
+
+        {% if notifications %}
+
+            {% for notification in notifications %}
+
+                <div class="notification-card">
+
+                    <h3>{{ notification['title'] }}</h3>
+
+                    <p>{{ notification['message'] }}</p>
+
+                    <p class="notification-time">
+                        {{ notification['created_at'] }}
+                    </p>
+
+                    {% if notification['is_read'] == 0 %}
+
+                        <span class="notification-status">New</span>
+
+                        <form method="POST"
+                              action="{{ url_for('mark_notification_read', notification_id=notification['id']) }}">
+
+                            <button type="submit" class="mark-read-btn">
+                                Mark as Read
+                            </button>
+
+                        </form>
+
+                    {% else %}
+
+                        <span class="notification-status">✓ Read</span>
+
+                    {% endif %}
+
+                    <!-- Delete Button -->
+                    <form method="POST"
+                          action="{{ url_for('delete_notification', notification_id=notification['id']) }}"
+                          onsubmit="return confirm('Are you sure you want to delete this notification?');">
+
+                        <button type="submit" class="delete-notification-btn">
+                            🗑️ Delete
+                        </button>
+
+                    </form>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>No notifications available.</p>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

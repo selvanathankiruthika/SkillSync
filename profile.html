@@ -1,0 +1,43 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | SkillSync</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <nav class="navbar">
+        <h2>Skill<span>Sync</span></h2>
+        <a href="{{ url_for('home') }}">Home</a>
+    </nav>
+
+    <section class="dashboard-welcome">
+        <h1>👤My Profile</h1>
+        <p>Your registered student information.</p>
+    </section>
+
+    <div class="dashboard-card profile-card">
+
+        <h2>{{ student['name'] }}</h2>
+
+        <div class="profile-details">
+            <p><strong>Email:</strong> {{ student['email'] }}</p>
+            <p><strong>College:</strong> {{ student['college'] }}</p>
+            <p><strong>Department:</strong> {{ student['department'] }}</p>
+            <p><strong>Year:</strong> {{ student['year'] }}</p>
+        </div>
+        <h2> </h2>
+
+        <a href="{{ url_for('home') }}" class="primary-btn">    Back to Home</a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Details | SkillSync</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .details-card {
+            max-width: 650px;
+            margin: 50px auto;
+            padding: 35px;
+            background: #10243d;
+            border: 1px solid #284867;
+            border-radius: 18px;
+            color: white;
+        }
+        .details-card h1 {
+            color: #39aaff;
+            margin-bottom: 25px;
+        }
+        .detail-row {
+            padding: 16px 0;
+            border-bottom: 1px solid #36516f;
+        }
+        .detail-row strong {
+            color: #39aaff;
+        }
+        .back-btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 20px;
+            background: #1687e8;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="details-card">
+    <h1>Student Details</h1>
+
+    <div class="detail-row">
+        <strong>Student ID:</strong> {{ student.id }}
+    </div>
+
+    <div class="detail-row">
+        <strong>Name:</strong> {{ student.name }}
+    </div>
+
+    <div class="detail-row">
+        <strong>Email:</strong> {{ student.email }}
+    </div>
+
+    <div class="detail-row">
+        <strong>College:</strong> {{ student.college }}
+    </div>
+
+    <div class="detail-row">
+        <strong>Department:</strong> {{ student.department }}
+    </div>
+
+    <div class="detail-row">
+        <strong>Year:</strong> {{ student.year }}
+    </div>
+
+    <a href="{{ url_for('admin_students') }}" class="back-btn">
+        Back to Students
+    </a>
+</div>
+
+</body>
+</html>

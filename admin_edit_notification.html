@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Notification | SkillSync</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <nav class="navbar">
+        <h2>SkillSync</h2>
+        <a href="{{ url_for('admin_notifications') }}">Back</a>
+    </nav>
+
+    <div class="dashboard-content">
+        <h1>Edit Notification</h1>
+
+        <form method="POST">
+
+            <label>Notification Title</label>
+            <input
+                type="text"
+                name="title"
+                value="{{ notification['title'] }}"
+                required
+            >
+
+            <label>Notification Message</label>
+            <textarea
+                name="message"
+                rows="5"
+                required
+            >{{ notification['message'] }}</textarea>
+
+            <button type="submit" class="primary-btn">
+                Update Notification
+            </button>
+
+        </form>
+    </div>
+
+</div>
+
+</body>
+</html>
